@@ -1,11 +1,17 @@
 
 import './App.css'
+import './assets/css/style.css'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Body from './components/Body'
 
 function App() {
 
   return (
     <>
-      <h1>Hai</h1>
+      <Header />
+      <Body />
+      <Footer />
     </>
   )
 }
