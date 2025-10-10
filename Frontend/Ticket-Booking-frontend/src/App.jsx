@@ -7,22 +7,23 @@ import Body from './components/Body'
 import Login from './components/login'
 import {BrowserRouter,Routes,Route} from "react-router-dom"
 import Register from './components/Register'
+import AuthProvider from './AuthProvider'
 
 function App() {
 
   return (
     <>
-    
-      <BrowserRouter>
-      <Header />
-        <Routes>
-            <Route path="/"  element={<Body />} />
-            <Route path="/register"  element={<Register />} />
-            <Route path="/login" element={<Login />} />
-        </Routes>
-        <Footer />
-      </BrowserRouter>
-      
+      <AuthProvider>
+        <BrowserRouter>
+        <Header />
+          <Routes>
+              <Route path="/"  element={<Body />} />
+              <Route path="/register"  element={<Register />} />
+              <Route path="/login" element={<Login />} />
+          </Routes>
+          <Footer />
+        </BrowserRouter>
+      </AuthProvider>
     </>
   )
 }

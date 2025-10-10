@@ -1,19 +1,42 @@
-import React from 'react'
+import {useContext} from 'react'
 import Button from './Button'
+import {AuthContext} from "../AuthProvider"
 
-import { Link } from 'react-router-dom'
+
+
+import { Link,useNavigate} from 'react-router-dom'
+
 
 function Header() {
+
+   const {isLoggedin,setLoggedin}=useContext(AuthContext)
+   const navigate=useNavigate();
+
+   const handleLogout=()=>{
+      localStorage.removeItem("accesstoken")
+      localStorage.removeItem("refreshtoken")
+      setLoggedin(false)
+      navigate("/")
+   }
+
+
   return (
     <>
     <nav className="navbar container  align-items-start">
         <Link className="navbar-brand text-light" to="/">BookYourTicket</Link>
 
         <div>
-            <Button text="Login" class="btn-outline-info" url="/login" />
+          {isLoggedin ? (
+            <button className="btn btn-danger" onClick={handleLogout}>Logout</button>
+          ):(
+            <>
+             <Button text="Login" class="btn-outline-info" url="/login" />
              &nbsp;
             <Button text="Register" class="btn-info" url="/register"/>
-        </div>
+        
+            </>
+          )}
+           </div> 
     </nav>
     </>
   )

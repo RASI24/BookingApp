@@ -1,31 +1,40 @@
 import React, { useState } from 'react'
 import axios from "axios"
+import {useNavigate} from "react-router-dom"
+import { useContext } from 'react'
+import {AuthContext} from "../AuthProvider"
+
 
 function Login() {
 
     const [username,setUsername]=useState("")
-    const [email,setEmail]=useState("")
     const [password,setPassword]=useState("")
-    const [errors,setErrors]=useState({})
-    const [success,setSuccess]=useState(false)
+    const [errors,setErrors]=useState("")
+    // const [success,setSuccess]=useState(false)
     const [loading,setLoading]=useState(false)
+    const navigate=useNavigate()
+    const {isLoggedin,setLoggedin}=useContext(AuthContext)
 
-    const handleRegistration=async(e)=>{
+
+    const handlelogin=async(e)=>{
         e.preventDefault();
          setLoading(true)
 
         const userdata={
-            username,email,password
+            username,password
         }
         try {
-            const response=await axios.post("http://127.0.0.1:8000/api/register/",userdata)
-            console.log("response data==>",response.data)
-            console.log("registration successful")
-            setErrors({})
-            setSuccess(true)
+            const response=await axios.post("http://127.0.0.1:8000/api/token/",userdata)
+            localStorage.setItem("accesstoken",response.data.access)
+            localStorage.setItem("refreshtoken",response.data.refresh)
+            setLoggedin(true)
+            navigate('/')
+            
         } catch (error) {
-            setErrors(error.response.data)
-            console.log("registration error",error.response.data)
+          
+            
+            setErrors("Invalid Credentials")
+            
         }
         finally{
            setLoading(false)
@@ -37,22 +46,18 @@ function Login() {
         <div className="container">
             <div className="row justify-content-center ">
                 <div className="col-md-6 bg-light-dark p-5 rounded">
-                    <h3 className="text-light text-center  mb-4">Create a Account</h3>
-                    <form onSubmit={handleRegistration}>
+                    <h3 className="text-light text-center  mb-4">Welcome To Login Page</h3>
+                    <form onSubmit={handlelogin}>
                         <div className="mb-3">
                             <input type="text" className="form-control " placeholder="Enter name here" value={username} onChange={(e)=>setUsername(e.target.value)}/>
-                            <div className=" text-danger">{errors.username}</div>
-                        </div>
-                        <div className="mb-3">
-                             <input type="email" className="form-control " placeholder="Enter email here" value={email} onChange={(e)=>setEmail(e.target.value)}/>
-                        </div>
+                         </div>
+                       
                         <div className="mb-3">
                             <input type="password" className="form-control " placeholder="Enter password here" value={password} onChange={(e)=>setPassword(e.target.value)}/>
-                             <div className=" text-danger">{errors.password}</div>
                         </div>
-                        {success && <div className='alert alert-success'>Registrtion successful</div>}
-                        {loading ? (<button type="submit" className="btn btn-info d-block mx-auto " disabled>Pls Wait...</button>)
-                        :(<button type="submit" className="btn btn-info d-block mx-auto ">Register</button>)
+                        {errors && <div className="text-danger">{errors}</div>}
+                        {loading ? (<button type="submit" className="btn btn-info d-block mx-auto " disabled>Pls Wait Login....</button>)
+                        :(<button type="submit" className="btn btn-info d-block mx-auto ">Login</button>)
                         }
                         
                         
