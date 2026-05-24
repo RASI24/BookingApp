@@ -42,7 +42,9 @@ INSTALLED_APPS = [
     'accounts',
     'api',
     'corsheaders',
-    'rest_framework_simplejwt'
+    'rest_framework_simplejwt',
+    'bookings',
+    'movies'
 ]
 
 MIDDLEWARE = [
@@ -144,3 +146,6 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     )
 }
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
