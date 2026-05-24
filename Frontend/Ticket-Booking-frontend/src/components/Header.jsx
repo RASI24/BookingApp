@@ -28,6 +28,8 @@ function Header() {
           {isLoggedin ? (
             <>
             <Link className='btn btn-info me-2' to={"/movies"}>Movies</Link>
+             <Link className='btn btn-info me-2' to={"/movies"}>Movies</Link>
+              <Link className='btn btn-info me-2' to={"/movies"}>Movies</Link>
             <Link className='btn btn-info me-2' to={"/bookings"}>Bookings</Link>
             <button className="btn btn-danger" onClick={handleLogout}>Logout</button>
             </>
